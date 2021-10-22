@@ -1,0 +1,1 @@
+A `Qualifier` is a `String`-typed name and an `Object`-typed value.
