@@ -13,12 +13,16 @@ Let's explore the intersection idea.  I was never taught set theory so I'm like 
 
 For simplicity, let's reduce `a=b` to just `A`.  `a=c` would be distinct anyway, so we can just call it `B`.  And so on.
 
-Maybe a good (relative) score is intersection size minus difference size?
+Maybe a good (**relative**, remember) score is intersection size minus difference size?
 
 |Context|Value  |Intersection|Intersection Size (IS)|Difference|Difference Size (DS)|Score (IS - DS)|Notes
+|-------|-------|------------|----------------------|----------|--------------------|---------------|-----
+|`{A}`|`{A}`|`{A}`|1|`{}`|0|1|This one should win and is the highest score possible for this permutation.
+|`{A}`|`{}`|`{}`|0|`{A}`|1|-1|Yep; empty qualifiers are maximally generic.
+|`{A}`|`{B}`|`{}`|0|`{A,B}`|2|-2|Yep; just not a match at all. Have to capture that.
+|`{A}`|`{A,B}`|`{A}`|1|`{B}`|1|0|Hmm; `A` matched so I guess indeed this is less generic than row 2
+|`{A}`|`{A,B,C,D}`|`{A}`|1|`{B}`|1|0|
+|Context|Value  |Intersection|Intersection Size (IS)|Difference|Difference Size (DS)|Score (IS - DS)|Notes
 |-------|-------|------------|----------------------|----------|--------------------|---------------|----------
-|`{A}`  |`{A}`  |`{A}`       |1                     |`{}`      |0                   |1              |This one should win.
-|`{A}`  |`{}`   |`{}`        |0                     |`{A}`     |1                   |-1             |Yep; empty qualifiers are maximally generic.
-|`{}`   |`{A}`  |`{}`        |0                     |`{A}`     |1                   |-1             |Interesting; both would be viable but equally bad.
-|`{A}`  |`{B}`  |`{}`        |0                     |`{A,B}`   |2                   |-2             |Yep; just not a match at all. Have to capture that.
-|`{A}`  |`{A,B}`|`{A}`       |1                     |`{B}`     |1                   |0              |Hmm; `A` matched so I guess indeed this is less generic than row 2
+|`{}`|`{}`|`{}`|0|`{}`|0|0|Scores are relative, remember, so 0 would be the highest you could get in this permutation.
+|`{}`|`{A}`|`{}`|0|`{A}`|1|-1|Yep; less than the highest
