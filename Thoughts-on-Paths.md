@@ -4,16 +4,10 @@ Each type is qualified with regular qualifiers, and, except for the first one, i
 
 A `Car` for example can be qualified itself (with "`myFavorite`").  If you use its `getEngine` method to get an `Engine`, then the qualified type for `Engine` has whatever qualifiers `Engine` in general has on it plus some representation of `getEngine` itself.  The representation might be the method name, or its signature, or even maybe its arguments as well.
 
-We can represent this as a path: `/;env=test;stability=bad/Car:value=myFavorite/getEngine/Engine`
+We can represent this as a path: `/;env=test;stability=bad/Car:value=myFavorite/Engine;accessor=getEngine`
 
-Here, the application is qualified with `env=test` and `stability=bad`.  The `Car` itself is qualified with `myFavorite`.  The `getEngine` name is not qualified with anything explicitly (more on this later), but inherently qualifies the `Engine`.  The `Engine` is not qualified further.
+Here, the application is qualified with `env=test` and `stability=bad`.  The `Car` itself is qualified with `myFavorite`.  The `Engine` is qualified with the accessor used to "get" it (`accessor=getEngine`).
 
-Alternatively, we can represent this as an ordered sequence (a path I guess but without the `getEngine` part being a first-class citizen):
-```
-1. Application:env=test;stability=bad # Application is some magic type that represents the overall app
-2. Car:value=myFavorite
-3. Engine:accessor=getEngine # qualified by the means to acquire it
-```
 Here's a more complicated one:
 ```
 1. Application:env=test;stability=bad # Application is some magic type that represents the overall app
