@@ -1,3 +1,5 @@
+Path matching seems complicated so let's check some examples.
+
 ## Case 1
 Let's say we have a `Context` `Path` like this:
 ```
