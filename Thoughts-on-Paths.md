@@ -9,11 +9,10 @@ We can represent this as a path: `/;env=test;stability=bad/Car:value=myFavorite/
 Here, the application is qualified with `env=test` and `stability=bad`.  The `Car` itself is qualified with `myFavorite`.  The `Engine` is qualified with the accessor used to "get" it (`accessor=getEngine`).
 
 Here's a more complicated one:
-```
-1. Application:env=test;stability=bad # Application is some magic type that represents the overall app
-2. Car:value=myFavorite
-3. Wheel:accessor=getWheel;arg0="LF" # hmm; someone wanted the left front wheel
-```
+1. `Application:env=test;stability=bad # Application is some magic type that represents the overall app`
+2. `Car:value=myFavorite`
+3. `Wheel:accessor=getWheel;arg0="LF" # hmm; someone wanted the left front wheel`
+
 This is like, in CDI: `select(Wheel.class, appQualifiers, carQualifiers, getWheelQualifier, justInTimeQualifierContainingLF)`.
 
 Anyhow: this path-like thing is, just like CDI, an injection point of sorts, as well as a potential representation of what a provider might bear.  That is: in the examples above, this is what the user is asking for.  Someone has made a call to `Settings.get(Car.class, "myFavorite").getEngine()`, and that demand has to be satisfied.  The path is the demand.
