@@ -1,4 +1,6 @@
-An `Accessor` is a path of qualified types.
+A `Path` is a path of qualified types.
+
+(It just occurred to me that if you really want to reduce things a type is a qualifier named `type` with a value of, effectively, all of its supertypes.  Thus in this limited view a `Path` is a path of `Qualifiers` instances.  This may be taking it too far in most cases but it's worth bearing in mind when it comes to path matching.)
 
 Each type is qualified with regular qualifiers, and, except for the first one, is qualified by the way you reach it.  Note that the application itself (the root) can be qualified too.
 
