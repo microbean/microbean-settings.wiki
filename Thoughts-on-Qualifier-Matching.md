@@ -13,6 +13,8 @@ Let's explore the intersection idea.  I was never taught set theory so I'm like 
 
 For simplicity, let's reduce `a=b` to just `A`.  `a=c` would be distinct anyway, so we can just call it `B`.  And so on.
 
+Another question in play is whether an empty bucket of qualifiers is the empty set (no qualifiers at all) or the universal set (a clumsy representation of all possible qualifiers).  If it's the empty set, then `{A}` ∪ `{}` = `{A}`.  If it's the universal set, then `{A}` ∪ `∞` = `∞`.
+
 Maybe a good (**relative**, remember) score is intersection size minus difference size?
 
 |Context|Value  |Intersection|Intersection Size (IS)|Difference|Difference Size (DS)|Score (IS - DS)|Notes
