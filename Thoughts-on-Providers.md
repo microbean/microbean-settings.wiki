@@ -10,8 +10,8 @@ The best example of a `Provider` that does this today is `ServiceLoader`.  You a
 
 Now imagine a `ServiceLoader` that could understand that the `Car` in question was "in the context of" an existing `Household`.  Perhaps it would serve up a different one.  That's a `Provider` in a nutshell.
 
-So `Provider`s can be more or less _specific_, for one.  A `Provider` that "answers the phone" for `car.getDrivetrain().getEngine().getCylinder(0)` is _more specific_ in some currently unspecified way than one that just "answers the phone" for `Cylinder`, or one that "answers the phone" for `Engine.class/Cylinder.class;accessor=getCylinder;arg0=0`.  So once you clear the type bar (a `Car` provider doesn't provide `Wheel`s) specificity has some connection to the length of a path as well as the number and values of qualifiers.
+So `Provider`s can be more or less _specific_, for one.  A `Provider` that "answers the phone" for `car.getDrivetrain().getEngine().getCylinder(0)` is _more specific_ in some currently unspecified way than one that just "answers the phone" for `Cylinder`, or one that "answers the phone" for `Engine.class/Cylinder.class:accessor=getCylinder;arg0=0`.  So once you clear the type bar (a `Car` provider doesn't provide `Wheel`s) specificity has some connection to the length of a path as well as the number and values of qualifiers.
 
 Where things might get tricky (let's just stick to artificial length-of-1 paths for a moment):
-* Demand is for `/Car.class;value=myFavorite`.  Providers include one for `Car.class` and `Car.class;value=myDailyDriver`.  The first provider should be used, maybe? with a warning? or no providers. 
-* Demand is for `/;env=test/Car.class;value=myFavorite`.  Providers are as above but also one for `Car.class`-with-the-additional-stipulation-that-the-application-is-qualified-with-`env=test` (ah, a notation gap).  Here, this latter provider should be used.
+* Demand is for `/Car.class:value=myFavorite`.  Providers include one for `Car.class` and `Car.class:value=myDailyDriver`.  The first provider should be used, maybe? with a warning? or no providers. 
+* Demand is for `/:env=test/Car.class:value=myFavorite`.  Providers are as above but also one for `Car.class`-with-the-additional-stipulation-that-the-application-is-qualified-with-`env=test` (ah, a notation gap).  Here, this latter provider should be used.
