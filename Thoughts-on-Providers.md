@@ -2,6 +2,8 @@ See [Thoughts On Paths](https://github.com/microbean/microbean-settings/wiki/Tho
 
 A `Provider` bears qualifiers, but they're…inherited or nested or something.  They're…more or less specific.  This is where I'm still hazy.
 
+(In the current work on the `v3` branch, a `Provider` itself doesn't bear qualifiers, but reports whether or not it could _potentially_ satisfy demand represented by a `Context`.)
+
 The easiest case is the most general.  A `Provider` that somehow reports that it makes `Car` objects, full stop, is, as you can tell intuitively, ridiculously general.  What kind of `Car`? For what kind of demand? For whom? In what use cases?
 
 The best example of a `Provider` that does this today is `ServiceLoader`.  You ask for a `Car`; the `ServiceLoader` looks up `com.foo.bar.Car` entries in `/META-INF/services/` locations and loads whatever it finds there and typically offers up the first thing.  Maybe you thought you were getting a Porsche but instead you get a base-level Toyota.  These kinds of providers are good for absolute globals, of which there are very few in practice.  This gets into the subject of qualified _applications_, and what configuration _is_, but that's for another Wiki page.
