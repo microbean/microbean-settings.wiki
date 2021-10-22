@@ -22,7 +22,8 @@ Maybe a good (**relative**, remember) score is intersection size minus differenc
 |`{A}`|`{B}`|`{}`|0|`{A,B}`|2|-2|Yep; just not a match at all. Have to capture that.
 |`{A}`|`{A,B}`|`{A}`|1|`{B}`|1|0|Hmm; `A` matched so I guess indeed this is less generic than row 2
 |`{A}`|`{A,B,C,D}`|`{A}`|1|`{B}`|4|-4|
+
 |Context|Value  |Intersection|Intersection Size (IS)|Difference|Difference Size (DS)|Score (IS - DS)|Notes
-|-------|-------|------------|----------------------|----------|--------------------|---------------|----------
+|-------|-------|------------|----------------------|----------|--------------------|---------------|-----
 |`{}`|`{}`|`{}`|0|`{}`|0|0|Scores are relative, remember, so 0 would be the highest you could get in this permutation.
 |`{}`|`{A}`|`{}`|0|`{A}`|1|-1|Yep; less than the highest
