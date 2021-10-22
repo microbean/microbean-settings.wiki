@@ -1,14 +1,24 @@
+This page is in scratch stage; I'm exploring ideas clumsily with a lousy background in set theory so many of the things you read here may turn out to be wrong.
+
 In no particular order:
 * Any empty set of qualifiers contains any other empty set of qualifiers, so matches it.
 * A single qualifier, `a=b`, contains an empty set of qualifiers, so matches it.
-* An empty set of qualifiers does not contain a single qualifier, `a=b`, so does not match it.
+* An empty set of qualifiers does not contain a single qualifier, `a=b`, so does not match it.  Hmm.  Or maybe it does, but badly.
 * A single qualifier, `a=b`, contains another single qualifier, `a=b`, so matches it.
-* A qualifier, `a=b`, does not contain another qualifier, `c=d`, so does not match it.
+* A qualifier, `a=b`, does not contain another qualifier, `c=d`, so does not match it.  But there are intersection issues here.
 
-Generalized:
+(Still in progress; this doesn't work like most DI situations, I don't think, which are subset-in-the-other-direction-based.  Maybe what we're really looking at where settings and configuration is concerned is _set intersections_.  For example, if a context path's qualifiers somewhere are `{a=b}`, and a value path's are `{a=b, c=d}`, at some hazy intuitive level `{a=b}` matches `{a=b, c=d}` (that's the ordinary DI principle: if you `@Inject @Red Car`, you could get a `@Red @Racing Car`).  And at another hazy intuitive level a context path of `{a=b, c=d}` matches a value path of `{a=b}`, just not very specifically.  That latter case doesn't work in "regular" DI: if you `@Inject @Red @Racing Car` you won't get `@Red Car`.)
 
-For any two sets of qualifiers, `Q1` and `Q2`, either of which may be empty:
+Let's explore the intersection idea.  I was never taught set theory so I'm like a middle-schooler here; bear with me.
 
-* If `Q1` contains `Q2` a match occurs.  Let's say the score is `Q1.size()` - `Q2.size()` and `0` is the most specific match possible (so "degrees away from equality", maybe?).
+For simplicity, let's reduce `a=b` to just `A`.  `a=c` would be distinct anyway, so we can just call it `B`.  And so on.
 
-(Still in progress; this doesn't work like most DI situations, I don't think, which are subset-in-the-other-direction-based.  Maybe what we're really looking at where settings and configuration is concerned is _set intersections_.  For example, if a context path's qualifiers somewhere are `{a=b}`, and a value path's are `{a=b,c=d}`, at some hazy intuitive level `{a=b}` matches `{a=b,c=d}` (that's the ordinary DI principle: if you `@Inject @Red Car`, you could get a `@Red @Racing Car`).  And at another hazy intuitive level a context path of `{a=b,c=d}` matches a value path of `{a=b}`, just not very specifically.)
+Maybe a good (relative) score is intersection size minus difference size?
+
+|Context|Value  |Intersection|Intersection Size|Difference|Difference Size|Score     |Notes
+|-------|-------|------------|-----------------|----------|---------------|----------|----------
+|`{A}`  |`{A}`  |`{A}`       |1                |`{}`      |0              |1 - 0 =  1|This one should win.
+|`{A}`  |`{}`   |`{}`        |0                |`{A}`     |1              |0 - 1 = -1|Yep; empty qualifiers are maximally generic.
+|`{}`   |`{A}`  |`{}`        |0                |`{A}`     |1              |0 - 1 = -1|Interesting; both would be viable but equally bad.
+|`{A}`  |`{B}`  |`{}`        |0                |`{A,B}`   |2              |0 - 2 = -2|Yep; just not a match at all. Have to capture that.
+|`{A}`  |`{A,B}`|`{A}`       |1                |`{B}`     |1              |1 - 1 =  0|Hmm; `A` matched so I guess indeed this is less generic than row 2
