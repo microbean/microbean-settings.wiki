@@ -1,0 +1,3 @@
+It just occurred to me that the matching algorithm that JAX-RS uses is, if you squint and look at it sideways, a way of imperfectly selecting configuration objects given demand.  I need to sit with this a bit, but I think I'm on the right track.
+
+If MIME types are seen as Java types, and all the other stuff is qualifiers….
